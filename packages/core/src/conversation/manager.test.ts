@@ -290,7 +290,7 @@ describe("ConversationManager", () => {
 
       expect(reloaded?.getMetadata("lastSummary")).toBe("Important context");
       const items = await reloaded?.getItems();
-      expect(items?.[0]).toMatchObject({ role: "system" });
+      expect(items?.[0]).toMatchObject({ role: "user" });
       expect(reloaded?.getSummary().preview).toContain("Important context");
     });
 

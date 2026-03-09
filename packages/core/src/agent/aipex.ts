@@ -56,7 +56,9 @@ export class AIPex {
   static create(options: AIPexOptions): AIPex {
     const agent = new OpenAIAgent({
       name: options.name ?? "Assistant",
-      instructions: options.instructions,
+      instructions: Array.isArray(options.instructions)
+        ? options.instructions.join("\n")
+        : options.instructions,
       model: options.model,
       tools: options.tools ?? [],
     });

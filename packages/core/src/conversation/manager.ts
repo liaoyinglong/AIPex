@@ -173,8 +173,8 @@ export class ConversationManager {
   private createSummaryItem(summary: string): AgentInputItem {
     return {
       type: "message",
-      role: "system",
-      content: `Conversation summary:\n${summary}`,
+      role: "user",
+      content: `[System: Conversation summary]\n${summary}`,
     };
   }
 }
